@@ -10,4 +10,4 @@ export const sql = neon(
   `postgresql://${PGUSER}:${PGPASSWORD}@${PGHOST}/${PGDATABASE}?sslmode=require&channel_binding=require`
 );
 
-export default db;
+// export default sql;

@@ -5,6 +5,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 
 import productRoutes from './routes/product.route.js';
+import { sql } from './config/db.js';
 
 dotenv.config();
 
@@ -17,6 +18,20 @@ app.use(helmet()); //Helmet is a security middleware that helps you protect your
 app.use(morgan('dev')); // Helps us to log requests
 
 app.use('/api/products', productRoutes);
+
+async function initDB() {
+  try {
+    await sql`
+        CREATE TABLE IF NOT EXISTS products (
+            id SERIAL PRIMARY KEY,
+            name VARCHAR(250) NOT NULL,
+            image VARCHAR(250) NOT NULL,
+            price DECIMAL(10, 2) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        `;
+  } catch (error) {}
+}
 
 app.listen(PORT, () => {
   console.log(`server is running on port ${PORT}`);

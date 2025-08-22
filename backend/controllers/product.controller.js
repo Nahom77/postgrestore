@@ -8,6 +8,7 @@ export const getAllProducts = async (req, res) => {
         ORDER BY created_at DESC
         `;
 
+    console.log('Hello');
     res.status(200).json({ success: true, data: product });
   } catch (error) {
     console.log('getAllProducts Error - ', error);
@@ -47,6 +48,11 @@ export const getProduct = async (req, res) => {
     const product = await sql`
            SELECT * FROM products WHERE id= ${id} `;
 
+    if (product.length === 0) {
+      return res
+        .status(404)
+        .json({ success: false, message: 'product not found' });
+    }
     res.status(200).json({ success: true, data: product[0] });
   } catch (error) {
     console.log('getProducts Error - ', error);
@@ -72,10 +78,10 @@ export const updateProduct = async (req, res) => {
         message: 'product not found',
       });
     }
-
+    console.log('hello');
     res.status(200).json({ success: true, data: updatedProduct[0] });
   } catch (error) {
-    console.log('updateProducts Error - ', error);
+    console.log('updateProducts Error - ', error.message);
     res.status(500).json({ success: false, message: 'Server Error' });
   }
 };
